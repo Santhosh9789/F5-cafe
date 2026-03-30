@@ -1,0 +1,64 @@
+{
+  "name": "f5-cafe-billing",
+  "version": "1.0.0",
+  "description": "Professional Billing System for F5 Cafe",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder -w"
+  },
+  "keywords": [
+    "billing",
+    "f5",
+    "desktop"
+  ],
+  "author": "Blueidealteck",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2",
+    "localtunnel": "^2.0.2",
+    "png-to-ico": "^3.0.1"
+  },
+  "build": {
+    "appId": "com.f5cafe.billing.engine",
+    "productName": "F5 Cafe Billing Engine",
+    "artifactName": "F5_Cafe_Setup_${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "F5 Cafe System"
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.3.0",
+    "@capacitor/cli": "^8.3.0",
+    "@capacitor/core": "^8.3.0"
+  }
+}
